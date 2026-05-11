@@ -3,7 +3,10 @@ package com.webapp.ecommerce.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -23,8 +26,17 @@ public class ProductController {
     public Product getprodbyId(@PathVariable int productid){
         return service.getproductByid(productid);
     }
-    @RequestMapping("/product")
+    @PostMapping("/product")
     public void addproduct(@RequestBody Product prod){
         service.addproduct(prod);
+    }
+    @PutMapping("/product")
+    public Product updateproduct(@RequestBody Product prod){
+        return service.updateproduct(prod);
+    }
+    @DeleteMapping("/products/{productid}")
+    public String deleteproduct(@PathVariable int productid){
+        service.delproductbyid(productid);
+        return "Product deleted successfully";
     }
 }

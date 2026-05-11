@@ -27,4 +27,26 @@ public class ProductService {
        products.add(prod);
        System.out.println("product added sucessfully");
     }
+
+    public Product updateproduct(Product updated) {
+        for(Product product : products) {
+            if(product.getProductid() == updated.getProductid()) {
+                if(updated.getProductname() != null) {
+                    product.setProductname(updated.getProductname());
+                }
+                product.setPrice(updated.getPrice());
+                return product;
+            }
+        }
+        return null;
+    }
+
+    public void delproductbyid(int prodid) {
+        for(Product product:products){
+            if(product.getProductid()==prodid){
+                products.remove(product);
+                break;
+            }
+        }
+    }
 }
