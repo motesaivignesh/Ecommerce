@@ -1,13 +1,22 @@
 package com.webapp.ecommerce.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+@Entity
 public class Product {
+    @Id
     private int productid;
     private String productname;
     private int price;
-    public Product(int productid,String productname,int price){
-        this.productid=productid;
-        this.productname=productname;
-        this.price=price;
+
+    public Product() {
+    }
+
+    public Product(int productid, String productname, int price) {
+        this.productid = productid;
+        this.productname = productname;
+        this.price = price;
     }
 
     public int getProductid() {
